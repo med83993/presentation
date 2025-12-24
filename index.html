@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOF6809 - Simulateur Motorola 6809</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <!-- Particules de fond -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon"><i class="fas fa-microchip"></i></span>
+            <span class="brand-text">MOF6809</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-link active">Accueil</a></li>
+            <li><a href="#features" class="nav-link">Fonctionnalités</a></li>
+            <li><a href="#architecture" class="nav-link">Architecture</a></li>
+            <li><a href="#code" class="nav-link">Code</a></li>
+            <li><a href="#demo" class="nav-link">Démo</a></li>
+            <li><a href="#team" class="nav-link">Équipe</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-background">
+            <div class="circuit-pattern"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge animate-fade-in">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Projet Universitaire</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line animate-slide-up">MOF6809</span>
+                <span class="title-accent animate-slide-up delay-1">Simulateur Motorola 6809</span>
+            </h1>
+            <p class="hero-description animate-fade-in delay-2">
+                Un simulateur graphique complet du microprocesseur Motorola 6809 
+                développé en Java. Écrivez, compilez et exécutez du code assembleur 
+                avec visualisation en temps réel.
+            </p>
+            <div class="hero-buttons animate-fade-in delay-3">
+                <a href="#features" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Découvrir
+                </a>
+                <a href="#code" class="btn btn-secondary">
+                    <i class="fas fa-code"></i>
+                    Voir le Code
+                </a>
+            </div>
+            <div class="hero-stats animate-fade-in delay-4">
+                <div class="stat">
+                    <span class="stat-number" data-count="5000">0</span>
+                    <span class="stat-label">Lignes de Code</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="6">0</span>
+                    <span class="stat-label">Classes Java</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="50">0</span>
+                    <span class="stat-label">Instructions</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="cpu-animation">
+                <div class="cpu-core">
+                    <div class="cpu-chip">
+                        <span>6809</span>
+                    </div>
+                    <div class="cpu-pins top"></div>
+                    <div class="cpu-pins bottom"></div>
+                    <div class="cpu-pins left"></div>
+                    <div class="cpu-pins right"></div>
+                </div>
+                <div class="data-flow">
+                    <div class="data-bit" style="--delay: 0s"></div>
+                    <div class="data-bit" style="--delay: 0.2s"></div>
+                    <div class="data-bit" style="--delay: 0.4s"></div>
+                    <div class="data-bit" style="--delay: 0.6s"></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Défiler vers le bas</span>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fas fa-star"></i> Fonctionnalités
+                </span>
+                <h2 class="section-title">Caractéristiques Principales</h2>
+                <p class="section-subtitle">
+                    Un simulateur complet avec tous les outils nécessaires pour 
+                    comprendre le fonctionnement du microprocesseur 6809
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>Éditeur de Code</h3>
+                    <p>Zone de texte intégrée pour écrire les mnémoniques Assembleur avec coloration syntaxique.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Assembleur</span>
+                        <span class="tag">6809</span>
+                    </div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Compilateur</h3>
+                    <p>Analyse lexicale et syntaxique pour convertir l'Assembleur en Code Machine hexadécimal.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Parsing</span>
+                        <span class="tag">OpCodes</span>
+                    </div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-memory"></i>
+                    </div>
+                    <h3>Mémoire Visuelle</h3>
+                    <p>Visualisation en temps réel de la RAM (Lecture/Écriture) et de la ROM (Programme compilé).</p>
+                    <div class="feature-tags">
+                        <span class="tag">RAM</span>
+                        <span class="tag">ROM</span>
+                    </div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3>Registres</h3>
+                    <p>Affichage en temps réel des accumulateurs (A, B, D), registres d'index (X, Y), pointeurs de pile (S, U).</p>
+                    <div class="feature-tags">
+                        <span class="tag">8-bit</span>
+                        <span class="tag">16-bit</span>
+                    </div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>Registre CCR</h3>
+                    <p>Affichage bit par bit des drapeaux de condition: H, N, Z, V, C pour le débogage avancé.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Flags</span>
+                        <span class="tag">Status</span>
+                    </div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Exécution Flexible</h3>
+                    <p>Mode "Execute All" pour exécution complète ou "Step By Step" pour débogage instruction par instruction.</p>
+                    <div class="feature-tags">
+                        <span class="tag">Debug</span>
+                        <span class="tag">Run</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fas fa-project-diagram"></i> Architecture
+                </span>
+                <h2 class="section-title">Structure du Projet</h2>
+                <p class="section-subtitle">
+                    Organisation modulaire en 3 packages Java distincts
+                </p>
+            </div>
+            
+            <div class="architecture-diagram">
+                <div class="arch-layer main-layer">
+                    <div class="layer-header">
+                        <i class="fas fa-rocket"></i>
+                        <span>Main</span>
+                    </div>
+                    <div class="arch-box main-box" data-tooltip="Point d'entrée de l'application">
+                        <div class="box-icon"><i class="fas fa-play"></i></div>
+                        <span class="box-name">MainClass.java</span>
+                        <span class="box-desc">Point d'entrée</span>
+                    </div>
+                </div>
+                
+                <div class="arch-arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="arch-layer gui-layer">
+                    <div class="layer-header">
+                        <i class="fas fa-desktop"></i>
+                        <span>Interface Graphique</span>
+                    </div>
+                    <div class="arch-box gui-box" data-tooltip="1121 lignes - Interface Swing complète">
+                        <div class="box-icon"><i class="fas fa-window-maximize"></i></div>
+                        <span class="box-name">GUIClass.java</span>
+                        <span class="box-desc">1121 lignes</span>
+                        <div class="box-badge">Façade Pattern</div>
+                    </div>
+                </div>
+                
+                <div class="arch-arrow multi-arrow">
+                    <div class="arrow-branch"></div>
+                    <div class="arrow-branch"></div>
+                    <div class="arrow-branch"></div>
+                    <div class="arrow-branch"></div>
+                    <div class="arrow-branch"></div>
+                    <div class="arrow-branch"></div>
+                </div>
+                
+                <div class="arch-layer methods-layer">
+                    <div class="layer-header">
+                        <i class="fas fa-cog"></i>
+                        <span>Program Methods</span>
+                    </div>
+                    <div class="methods-grid">
+                        <div class="arch-box method-box" data-tooltip="Unité Arithmétique et Logique - 2907 lignes">
+                            <div class="box-icon"><i class="fas fa-calculator"></i></div>
+                            <span class="box-name">UAL.java</span>
+                            <span class="box-desc">2907 lignes</span>
+                            <div class="box-badge important">Core</div>
+                        </div>
+                        <div class="arch-box method-box" data-tooltip="Conversion opcode/mnémonique">
+                            <div class="box-icon"><i class="fas fa-exchange-alt"></i></div>
+                            <span class="box-name">Decodage.java</span>
+                            <span class="box-desc">281 lignes</span>
+                        </div>
+                        <div class="arch-box method-box" data-tooltip="Gestion RAM/ROM">
+                            <div class="box-icon"><i class="fas fa-database"></i></div>
+                            <span class="box-name">Memoire.java</span>
+                            <span class="box-desc">Gestion mémoire</span>
+                        </div>
+                        <div class="arch-box method-box" data-tooltip="Parsing des instructions">
+                            <div class="box-icon"><i class="fas fa-code"></i></div>
+                            <span class="box-name">Instructions.java</span>
+                            <span class="box-desc">Parsing ASM</span>
+                        </div>
+                        <div class="arch-box method-box" data-tooltip="Validation syntaxique">
+                            <div class="box-icon"><i class="fas fa-bug"></i></div>
+                            <span class="box-name">Erreurs.java</span>
+                            <span class="box-desc">376 lignes</span>
+                        </div>
+                        <div class="arch-box method-box" data-tooltip="Calcul du Program Counter">
+                            <div class="box-icon"><i class="fas fa-microchip"></i></div>
+                            <span class="box-name">Registres.java</span>
+                            <span class="box-desc">Calcul PC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Registres du 6809 -->
+            <div class="registers-section">
+                <h3 class="subsection-title">
+                    <i class="fas fa-microchip"></i>
+                    Registres du Motorola 6809
+                </h3>
+                <div class="registers-grid">
+                    <div class="register-card acc">
+                        <div class="register-header">
+                            <span class="register-type">Accumulateurs</span>
+                        </div>
+                        <div class="register-body">
+                            <div class="register-item">
+                                <span class="reg-name">A</span>
+                                <span class="reg-size">8 bits</span>
+                            </div>
+                            <div class="register-item">
+                                <span class="reg-name">B</span>
+                                <span class="reg-size">8 bits</span>
+                            </div>
+                            <div class="register-item double">
+                                <span class="reg-name">D</span>
+                                <span class="reg-size">16 bits (A:B)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="register-card idx">
+                        <div class="register-header">
+                            <span class="register-type">Index</span>
+                        </div>
+                        <div class="register-body">
+                            <div class="register-item">
+                                <span class="reg-name">X</span>
+                                <span class="reg-size">16 bits</span>
+                            </div>
+                            <div class="register-item">
+                                <span class="reg-name">Y</span>
+                                <span class="reg-size">16 bits</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="register-card stack">
+                        <div class="register-header">
+                            <span class="register-type">Pointeurs de Pile</span>
+                        </div>
+                        <div class="register-body">
+                            <div class="register-item">
+                                <span class="reg-name">S</span>
+                                <span class="reg-size">16 bits (Système)</span>
+                            </div>
+                            <div class="register-item">
+                                <span class="reg-name">U</span>
+                                <span class="reg-size">16 bits (User)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="register-card special">
+                        <div class="register-header">
+                            <span class="register-type">Spéciaux</span>
+                        </div>
+                        <div class="register-body">
+                            <div class="register-item">
+                                <span class="reg-name">PC</span>
+                                <span class="reg-size">16 bits (Program Counter)</span>
+                            </div>
+                            <div class="register-item">
+                                <span class="reg-name">DP</span>
+                                <span class="reg-size">8 bits (Direct Page)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CCR Register Visual -->
+                <div class="ccr-section">
+                    <h4 class="ccr-title">Registre de Condition (CCR)</h4>
+                    <div class="ccr-visual">
+                        <div class="ccr-bit" data-flag="E">
+                            <span class="bit-value">0</span>
+                            <span class="bit-name">E</span>
+                            <span class="bit-desc">Entire</span>
+                        </div>
+                        <div class="ccr-bit" data-flag="F">
+                            <span class="bit-value">0</span>
+                            <span class="bit-name">F</span>
+                            <span class="bit-desc">FIRQ Mask</span>
+                        </div>
+                        <div class="ccr-bit" data-flag="H">
+                            <span class="bit-value">0</span>
+                            <span class="bit-name">H</span>
+                            <span class="bit-desc">Half Carry</span>
+                        </div>
+                        <div class="ccr-bit" data-flag="I">
+                            <span class="bit-value">0</span>
+                            <span class="bit-name">I</span>
+                            <span class="bit-desc">IRQ Mask</span>
+                        </div>
+                        <div class="ccr-bit active" data-flag="N">
+                            <span class="bit-value">1</span>
+                            <span class="bit-name">N</span>
+                            <span class="bit-desc">Negative</span>
+                        </div>
+                        <div class="ccr-bit" data-flag="Z">
+                            <span class="bit-value">0</span>
+                            <span class="bit-name">Z</span>
+                            <span class="bit-desc">Zero</span>
+                        </div>
+                        <div class="ccr-bit" data-flag="V">
+                            <span class="bit-value">0</span>
+                            <span class="bit-name">V</span>
+                            <span class="bit-desc">Overflow</span>
+                        </div>
+                        <div class="ccr-bit" data-flag="C">
+                            <span class="bit-value">0</span>
+                            <span class="bit-name">C</span>
+                            <span class="bit-desc">Carry</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Section -->
+    <section id="code" class="code-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fas fa-code"></i> Code Source
+                </span>
+                <h2 class="section-title">Extraits de Code Importants</h2>
+                <p class="section-subtitle">
+                    Découvrez les implémentations clés du simulateur
+                </p>
+            </div>
+            
+            <div class="code-tabs">
+                <button class="code-tab active" data-tab="ual">
+                    <i class="fas fa-calculator"></i>
+                    UAL
+                </button>
+                <button class="code-tab" data-tab="decodage">
+                    <i class="fas fa-exchange-alt"></i>
+                    Décodage
+                </button>
+                <button class="code-tab" data-tab="memoire">
+                    <i class="fas fa-memory"></i>
+                    Mémoire
+                </button>
+                <button class="code-tab" data-tab="instructions">
+                    <i class="fas fa-list"></i>
+                    Instructions
+                </button>
+            </div>
+            
+            <div class="code-content">
+                <!-- UAL Tab -->
+                <div class="code-panel active" id="ual-panel">
+                    <div class="code-explanation">
+                        <h3><i class="fas fa-calculator"></i> Unité Arithmétique et Logique (UAL)</h3>
+                        <p>L'UAL est le cœur du processeur. Elle effectue toutes les opérations arithmétiques et logiques, et met à jour les flags de condition.</p>
+                        <div class="code-features">
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Détection de Carry (8 et 16 bits)</span>
+                            </div>
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Détection de Half-Carry</span>
+                            </div>
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Détection d'Overflow</span>
+                            </div>
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Opérations AND, OR bit à bit</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="file-name">
+                                <i class="fab fa-java"></i>
+                                UAL.java - CheckCarry8()
+                            </span>
+                            <button class="copy-btn" data-code="carry8">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <pre><code class="language-java">// Vérifie le bit Carry pour les opérations 8 bits
+public int CheckCarry8(int A[], int ADDA[]) {
+    int Carry = 0;
+    int i = 7;  // Bit de poids fort
+    
+    if(A[i] + ADDA[i] == 2)
+        Carry = 1;  // 1 + 1 = 2 → Carry généré
+        
+    if(A[i] + ADDA[i] == 0)
+        Carry = 0;
+    
+    // Propagation du carry vers les bits de poids fort
+    while(A[i] + ADDA[i] == 1 && i >= 0) {
+        i--;
+        if(A[i] + ADDA[i] == 2) {
+            Carry = 1;
+            break;
+        }
+        else if (A[i] + ADDA[i] == 0) {
+            Carry = 0;
+            break;
+        }           
+    }   
+    return Carry;   
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="file-name">
+                                <i class="fab fa-java"></i>
+                                UAL.java - Instruction LDA
+                            </span>
+                            <button class="copy-btn" data-code="lda">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <pre><code class="language-java">// Exécution de l'instruction LDA (Load Accumulator A)
+if (P1[k].equalsIgnoreCase("LDA")) {
+    entry1 = 0; entry2 = 0; res = 0;
+    entry1 = A;
+    
+    // Charger la valeur depuis la ROM dans A
+    A = ValueROM[Temp - 1] & 0xFF;
+    entry2 = ValueROM[Temp - 1];
+    
+    // Convertir en complément à 2 pour calculs
+    entry1Bin8 = DecimalToTwosComplement8(entry1);
+    entry2Bin8 = DecimalToTwosComplement8(entry2);
+    res = toSignedByte(A, 1);
+    
+    // Mise à jour des flags du CCR
+    flags[0] = CheckParity(res);      // P - Parité
+    flags[4] = CheckSigne(res);       // N - Négatif
+    flags[5] = CheckZero(res);        // Z - Zéro
+    flags[7] = CheckOverFlow(entry1, entry2, res);  // V
+    
+    CCR.add(flags.clone());
+    valeursA.add(toSignedByte(A, 1));
+}</code></pre>
+                    </div>
+                </div>
+                
+                <!-- Decodage Tab -->
+                <div class="code-panel" id="decodage-panel">
+                    <div class="code-explanation">
+                        <h3><i class="fas fa-exchange-alt"></i> Module de Décodage</h3>
+                        <p>Ce module convertit les mnémoniques assembleur en opcodes hexadécimaux et vice-versa. Il gère tous les modes d'adressage supportés.</p>
+                        <div class="code-features">
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Conversion Mnémonique → OpCode</span>
+                            </div>
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Support mode Immédiat (#)</span>
+                            </div>
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Gestion TFR et EXG</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="file-name">
+                                <i class="fab fa-java"></i>
+                                Decodage.java - InstructionToOpCode()
+                            </span>
+                            <button class="copy-btn" data-code="opcode">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <pre><code class="language-java">public String InstructionIoOpCode(String P1, char P21, String T) {
+    String X = "";
+    
+    if(P21 == '#') {  // Mode Immédiat
+        // Instructions LOAD
+        if(P1.equalsIgnoreCase("LDA"))
+            X = "86";
+        else if(P1.equalsIgnoreCase("LDB"))
+            X = "C6";
+        else if(P1.equalsIgnoreCase("LDD"))
+            X = "CC";
+        else if(P1.equalsIgnoreCase("LDS"))
+            X = "10CE";  // Préfixe 10 pour registres 16-bit
+        else if(P1.equalsIgnoreCase("LDX"))
+            X = "8E";
+        else if(P1.equalsIgnoreCase("LDY"))
+            X = "108E";
+            
+        // Instructions ADD
+        else if(P1.equalsIgnoreCase("ADDA"))
+            X = "8B";
+        else if(P1.equalsIgnoreCase("ADDB"))
+            X = "CB";
+        else if(P1.equalsIgnoreCase("ADDD"))
+            X = "C3";
+            
+        // Instructions SUB
+        else if(P1.equalsIgnoreCase("SUBA"))
+            X = "80";
+        else if(P1.equalsIgnoreCase("SUBB"))
+            X = "C0";
+    }
+    return X;
+}</code></pre>
+                    </div>
+                    
+                    <div class="opcode-table">
+                        <h4><i class="fas fa-table"></i> Table des OpCodes (Mode Immédiat)</h4>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Mnémonique</th>
+                                        <th>OpCode</th>
+                                        <th>Taille</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>LDA #</td><td class="opcode">86</td><td>2</td><td>Load A immédiat</td></tr>
+                                    <tr><td>LDB #</td><td class="opcode">C6</td><td>2</td><td>Load B immédiat</td></tr>
+                                    <tr><td>LDD #</td><td class="opcode">CC</td><td>3</td><td>Load D immédiat</td></tr>
+                                    <tr><td>LDX #</td><td class="opcode">8E</td><td>3</td><td>Load X immédiat</td></tr>
+                                    <tr><td>ADDA #</td><td class="opcode">8B</td><td>2</td><td>Add to A immédiat</td></tr>
+                                    <tr><td>SUBA #</td><td class="opcode">80</td><td>2</td><td>Sub from A immédiat</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Memoire Tab -->
+                <div class="code-panel" id="memoire-panel">
+                    <div class="code-explanation">
+                        <h3><i class="fas fa-memory"></i> Gestion de la Mémoire</h3>
+                        <p>Ce module gère l'espace mémoire du processeur avec séparation ROM/RAM. La ROM stocke le programme compilé, la RAM pour les données.</p>
+                        <div class="memory-map">
+                            <div class="memory-region rom">
+                                <span class="region-label">ROM</span>
+                                <span class="region-addr">$FC00 - $FFFF</span>
+                                <span class="region-size">1024 octets</span>
+                            </div>
+                            <div class="memory-region ram">
+                                <span class="region-label">RAM</span>
+                                <span class="region-addr">$0000 - $04FF</span>
+                                <span class="region-size">1280 octets</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="file-name">
+                                <i class="fab fa-java"></i>
+                                Memoire.java
+                            </span>
+                            <button class="copy-btn" data-code="mem">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <pre><code class="language-java">public class Memoire {
+    Decodage MEM_DEC = new Decodage();
+    
+    // Initialisation des adresses ROM ($FC00 - $FFFF)
+    public int[] AdressROM() {
+        int[] AdressROM = new int[1024];
+        for(int i = 0; i < 1024; i++) {
+            AdressROM[i] = 0xFC00 + i;
+        }
+        return AdressROM;
+    }
+    
+    // Valeurs initiales ROM (0xFF = non programmé)
+    public int[] InitValeurROM() {
+        int[] ValeurROM = new int[1024];
+        for(int k = 0; k < 1024; k++) {
+            ValeurROM[k] = 0xFF;
+        }
+        return ValeurROM;
+    }
+    
+    // Initialisation des adresses RAM ($0000 - $04FF)
+    public int[] AdressRAM() {
+        int[] AdressRAM = new int[1280];
+        for(int i = 0; i < 1280; i++) {
+            AdressRAM[i] = 0x0000 + i;
+        }
+        return AdressRAM;
+    }
+    
+    // Valeurs initiales RAM (0x00 = vide)
+    public int[] InitValeurRAM() {
+        int[] ValeurRAM = new int[1280];
+        for(int i = 0; i < 1280; i++) {
+            ValeurRAM[i] = 0x00; 
+        }
+        return ValeurRAM;
+    }
+}</code></pre>
+                    </div>
+                </div>
+                
+                <!-- Instructions Tab -->
+                <div class="code-panel" id="instructions-panel">
+                    <div class="code-explanation">
+                        <h3><i class="fas fa-list"></i> Parsing des Instructions</h3>
+                        <p>Ce module analyse le code assembleur ligne par ligne, sépare les mnémoniques des opérandes, et identifie le mode d'adressage. Il gère également l'affichage des instructions parsées.</p>
+                        <div class="code-features">
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Lecture et stockage des instructions (tabInstructions)</span>
+                            </div>
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Extraction du mnémonique (GetP1)</span>
+                            </div>
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Extraction de l'opérande (GetP2)</span>
+                            </div>
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Détection mode d'adressage (GetModeAdressage)</span>
+                            </div>
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Extraction valeur hexadécimale (GetValue)</span>
+                            </div>
+                            <div class="code-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Affichage formaté (affInstructions)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="file-name">
+                                <i class="fab fa-java"></i>
+                                Instructions.java
+                            </span>
+                            <button class="copy-btn" data-code="inst">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <pre><code class="language-java">public class Instructions {
+    Scanner input = new Scanner(System.in);    // objet input pour saisir une String
+    
+    int taille = 0;
+    
+    private String P1[];    // Mnémoniques (LDA, ADDB, etc.)
+    private String P2[];    // Opérandes complets (#$99, $1234, etc.)
+    private char   P21[];   // Mode d'adressage (#, <, >)
+    private String P22[];   // Valeur hexadécimale extraite
+	    
+    //══════════════════════════════════════════════════════════════════════
+    // Lecture et stockage des instructions dans un ArrayList
+    //══════════════════════════════════════════════════════════════════════
+    public ArrayList&lt;String&gt; tabInstructions() {
+        ArrayList&lt;String&gt; T = new ArrayList&lt;&gt;();
+        int i = 0;
+        while(true) {
+            String L = input.nextLine();
+            T.add(i, L);
+            if(T.get(i).equalsIgnoreCase("end"))
+                break;
+            i++;
+        } 	
+        
+        taille = T.size(); 
+        
+        // Initialisation des tableaux de parsing
+        P1  = new String[taille - 1];
+        P2  = new String[taille - 1];
+        P21 = new char[taille - 1];
+        P22 = new String[taille - 1];
+        
+        return T;
+    }
+
+    //══════════════════════════════════════════════════════════════════════
+    // Extraction du mnémonique (P1) - Ex: "LDA" de "LDA #$99"
+    //══════════════════════════════════════════════════════════════════════
+    public String[] GetP1(ArrayList&lt;String&gt; T) {
+        int i = 0;
+        int j;
+        while (i &lt; taille - 1) {
+            // Test si T[i] contient "END"
+            if(T.get(i).equalsIgnoreCase("END"))
+                break;
+            
+            char[] SS = T.get(i).toCharArray();
+            P1[i] = "";
+            
+            // Extraire jusqu'au premier espace
+            for(j = 0; j &lt; SS.length && SS[j] != ' '; j++)
+                P1[i] += SS[j];
+            
+            i++;
+        }
+        return P1;
+    }
+
+    //══════════════════════════════════════════════════════════════════════
+    // Extraction de l'opérande (P2) - Ex: "#$99" de "LDA #$99"
+    //══════════════════════════════════════════════════════════════════════
+    public String[] GetP2(ArrayList&lt;String&gt; T) {
+        int i = 0;
+        taille = T.size();
+
+        while (i &lt; taille) {
+            String line = T.get(i);
+
+            // Vérifier END avant d'accéder au tableau
+            if (line.equalsIgnoreCase("end")) {
+                break;
+            }
+
+            // Trouver le premier espace
+            int spaceIndex = line.indexOf(' ');
+
+            if (spaceIndex != -1) {
+                // Prendre tout après l'espace
+                P2[i] = line.substring(spaceIndex + 1);
+            } else {
+                // Gérer le cas sans espace (ex: "RET", "NOP")
+                P2[i] = ""; 
+            }
+            i++;
+        }
+        return P2;
+    }
+	
+    //══════════════════════════════════════════════════════════════════════
+    // Détection du mode d'adressage (P21)
+    // '#' = Immédiat | '&lt;' = Direct | '>' ou rien = Étendu
+    //══════════════════════════════════════════════════════════════════════
+    public char[] GetModeAdressage(String P2[]) {
+        int k = 0;
+        while (k &lt; taille - 1) {	
+            P21[k] = '\0';
+            
+            char SS[] = P2[k].toCharArray();	
+            
+            // Si le premier caractère n'est pas '$', c'est le mode
+            if(SS[0] != '$')
+                P21[k] = SS[0];
+            k++;
+        }
+        return P21;
+    }
+
+    //══════════════════════════════════════════════════════════════════════
+    // Extraction de la valeur hexadécimale (P22) - Ex: "99" de "#$99"
+    //══════════════════════════════════════════════════════════════════════
+    public String[] GetValue(String P2[]) {
+        int k = 0;
+        while(k &lt; taille - 1 && P2[k] != null && !P2[k].equals("")) {
+            P22[k] = "";
+            char SS[] = P2[k].toCharArray();
+            
+            if(SS[0] == '$') {
+                // Mode étendu: $1234 → extraire à partir de l'index 1
+                for(int x = 1; x &lt; SS.length; x++)
+                    P22[k] = P22[k] + SS[x]; 
+            }
+            else {
+                // Autres modes: #$99 → extraire à partir de l'index 2
+                for(int x = 2; x &lt; SS.length; x++)
+                    P22[k] = P22[k] + SS[x]; 
+            }
+            k++;
+        }
+        return P22;
+    }
+	
+    //══════════════════════════════════════════════════════════════════════
+    // Affichage formaté des instructions parsées
+    //══════════════════════════════════════════════════════════════════════
+    public void affInstructions(String[] P1, char[] P21, String[] P22) {
+        int i = 0;
+        while(i &lt; taille - 1) {
+            System.out.println(P1[i] + "           " + P21[i] + "           " + P22[i]);
+            i++;
+        }
+    }
+}</code></pre>
+                    </div>
+                    
+                    <div class="parsing-demo">
+                        <h4><i class="fas fa-magic"></i> Exemple de Parsing</h4>
+                        <div class="parsing-flow">
+                            <div class="parse-input">
+                                <span class="parse-label">Entrée</span>
+                                <code>LDA #$99</code>
+                            </div>
+                            <div class="parse-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="parse-output">
+                                <div class="parse-item">
+                                    <span class="item-label">P1</span>
+                                    <code>LDA</code>
+                                </div>
+                                <div class="parse-item">
+                                    <span class="item-label">P21</span>
+                                    <code>#</code>
+                                </div>
+                                <div class="parse-item">
+                                    <span class="item-label">P22</span>
+                                    <code>99</code>
+                                </div>
+                            </div>
+                            <div class="parse-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="parse-result">
+                                <span class="parse-label">OpCode</span>
+                                <code>86 99</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fas fa-play"></i> Démonstration
+                </span>
+                <h2 class="section-title">Simulateur Interactif</h2>
+                <p class="section-subtitle">
+                    Testez le flux d'exécution avec cet exemple interactif
+                </p>
+            </div>
+            
+            <div class="demo-container">
+                <div class="demo-code-editor">
+                    <div class="editor-header">
+                        <div class="editor-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="editor-title">Code Assembleur 6809</span>
+                    </div>
+                    <div class="editor-body">
+                        <div class="line-numbers">
+                            <span>1</span>
+                            <span>2</span>
+                            <span>3</span>
+                            <span>4</span>
+                            <span>5</span>
+                            <span>6</span>
+                        </div>
+                        <div class="code-lines" id="demoCode">
+                            <div class="code-line" data-line="1"><span class="inst">LDA</span> <span class="mode">#</span><span class="val">$05</span></div>
+                            <div class="code-line" data-line="2"><span class="inst">LDB</span> <span class="mode">#</span><span class="val">$03</span></div>
+                            <div class="code-line" data-line="3"><span class="inst">ADDA</span> <span class="mode">#</span><span class="val">$02</span></div>
+                            <div class="code-line" data-line="4"><span class="inst">ADDB</span> <span class="mode">#</span><span class="val">$01</span></div>
+                            <div class="code-line" data-line="5"><span class="inst">SUBA</span> <span class="mode">#</span><span class="val">$01</span></div>
+                            <div class="code-line" data-line="6"><span class="inst">END</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="demo-controls">
+                    <button class="demo-btn" id="compileBtn">
+                        <i class="fas fa-cogs"></i>
+                        Compiler
+                    </button>
+                    <button class="demo-btn" id="stepBtn" disabled>
+                        <i class="fas fa-step-forward"></i>
+                        Step
+                    </button>
+                    <button class="demo-btn" id="runBtn" disabled>
+                        <i class="fas fa-play"></i>
+                        Run All
+                    </button>
+                    <button class="demo-btn" id="resetBtn">
+                        <i class="fas fa-redo"></i>
+                        Reset
+                    </button>
+                </div>
+                
+                <div class="demo-state">
+                    <div class="state-panel registers-panel">
+                        <h4><i class="fas fa-microchip"></i> Registres</h4>
+                        <div class="register-display">
+                            <div class="reg-item">
+                                <span class="reg-label">A</span>
+                                <span class="reg-value" id="regA">00</span>
+                            </div>
+                            <div class="reg-item">
+                                <span class="reg-label">B</span>
+                                <span class="reg-value" id="regB">00</span>
+                            </div>
+                            <div class="reg-item">
+                                <span class="reg-label">PC</span>
+                                <span class="reg-value" id="regPC">FC00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="state-panel flags-panel">
+                        <h4><i class="fas fa-flag"></i> Flags CCR</h4>
+                        <div class="flags-display">
+                            <div class="flag-item" id="flagN">
+                                <span class="flag-name">N</span>
+                                <span class="flag-value">0</span>
+                            </div>
+                            <div class="flag-item" id="flagZ">
+                                <span class="flag-name">Z</span>
+                                <span class="flag-value">0</span>
+                            </div>
+                            <div class="flag-item" id="flagV">
+                                <span class="flag-name">V</span>
+                                <span class="flag-value">0</span>
+                            </div>
+                            <div class="flag-item" id="flagC">
+                                <span class="flag-name">C</span>
+                                <span class="flag-value">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="state-panel rom-panel">
+                        <h4><i class="fas fa-memory"></i> ROM</h4>
+                        <div class="rom-display" id="romDisplay">
+                            <div class="rom-row">
+                                <span class="rom-addr">FC00:</span>
+                                <span class="rom-val">FF</span>
+                                <span class="rom-val">FF</span>
+                                <span class="rom-val">FF</span>
+                                <span class="rom-val">FF</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="demo-output">
+                    <div class="output-header">
+                        <i class="fas fa-terminal"></i>
+                        <span>Console</span>
+                    </div>
+                    <div class="output-body" id="consoleOutput">
+                        <p class="output-line info">Prêt. Entrez du code et cliquez sur Compiler.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Addressing Modes -->
+    <section id="modes" class="modes-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fas fa-route"></i> Modes d'Adressage
+                </span>
+                <h2 class="section-title">Modes d'Adressage Supportés</h2>
+            </div>
+            
+            <div class="modes-grid">
+                <div class="mode-card supported">
+                    <div class="mode-icon">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <h3>Immédiat</h3>
+                    <p>La valeur est directement dans l'instruction</p>
+                    <div class="mode-example">
+                        <code>LDA #$99</code>
+                        <span class="mode-arrow">→</span>
+                        <code>A = $99</code>
+                    </div>
+                    <span class="mode-status">✓ Implémenté</span>
+                </div>
+                
+                <div class="mode-card supported">
+                    <div class="mode-icon">
+                        <i class="fas fa-level-down-alt"></i>
+                    </div>
+                    <h3>Direct</h3>
+                    <p>Adresse 8-bit dans la page directe</p>
+                    <div class="mode-example">
+                        <code>LDA &lt;$20</code>
+                        <span class="mode-arrow">→</span>
+                        <code>A = [DP:$20]</code>
+                    </div>
+                    <span class="mode-status">✓ Implémenté</span>
+                </div>
+                
+                <div class="mode-card supported">
+                    <div class="mode-icon">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </div>
+                    <h3>Étendu</h3>
+                    <p>Adresse 16-bit complète</p>
+                    <div class="mode-example">
+                        <code>LDA $1234</code>
+                        <span class="mode-arrow">→</span>
+                        <code>A = [$1234]</code>
+                    </div>
+                    <span class="mode-status">✓ Implémenté</span>
+                </div>
+                
+                <div class="mode-card supported">
+                    <div class="mode-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Inhérent</h3>
+                    <p>Pas d'opérande, registres implicites</p>
+                    <div class="mode-example">
+                        <code>CLRA</code>
+                        <span class="mode-arrow">→</span>
+                        <code>A = 0</code>
+                    </div>
+                    <span class="mode-status">✓ Implémenté</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">
+                    <i class="fas fa-users"></i> Équipe
+                </span>
+                <h2 class="section-title">L'Équipe du Projet</h2>
+                <p class="section-subtitle">
+                    Projet universitaire réalisé par des étudiants passionnés
+                </p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="card-avatar">
+                        <div class="avatar-circle">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h3 class="member-name">Mohammed ABDELKHALEK</h3>
+                    <p class="member-role">Développeur</p>
+                </div>
+                
+                <div class="team-card">
+                    <div class="card-avatar">
+                        <div class="avatar-circle">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h3 class="member-name">Mohamed AOULICHAK</h3>
+                    <p class="member-role">Développeur</p>
+                </div>
+                
+                <div class="team-card">
+                    <div class="card-avatar">
+                        <div class="avatar-circle">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h3 class="member-name">Oussama AIT MENDIL</h3>
+                    <p class="member-role">Développeur</p>
+                </div>
+                
+                <div class="team-card">
+                    <div class="card-avatar">
+                        <div class="avatar-circle">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h3 class="member-name">Fouad AYYAD</h3>
+                    <p class="member-role">Développeur</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <i class="fas fa-microchip"></i>
+                        <span>MOF6809</span>
+                    </div>
+                    <p>Simulateur du Microprocesseur Motorola 6809</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#hero">Accueil</a></li>
+                        <li><a href="#features">Fonctionnalités</a></li>
+                        <li><a href="#architecture">Architecture</a></li>
+                        <li><a href="#code">Code</a></li>
+                    </ul>
+                </div>
+                <div class="footer-tech">
+                    <h4>Technologies</h4>
+                    <div class="tech-icons">
+                        <span class="tech-badge"><i class="fab fa-java"></i> Java</span>
+                        <span class="tech-badge"><i class="fas fa-desktop"></i> Swing</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MOF6809 - Projet Universitaire</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
